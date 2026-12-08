@@ -128,3 +128,71 @@ All three automated tests passed:
 
 This project is intended for educational use in authorized development and cybersecurity laboratory environments.
 
+
+
+
+
+
+
+\## Binary File Inspection
+
+
+
+This project includes a Python utility for inspecting binary
+
+files and calculating SHA-256 checksums.
+
+
+
+The tool reads files without executing them.
+
+
+
+\### Usage
+
+
+
+Run the binary file analyzer:
+
+
+
+&#x20;   .venv\\Scripts\\python.exe src\\file\_info.py --input examples\\hello.exe
+
+
+
+\### Features
+
+
+
+\- Read binary files
+
+\- Display file size
+
+\- Calculate SHA-256 checksums
+
+\- Validate command-line arguments
+
+\- Handle missing files and read errors
+
+
+
+\### Automated Testing
+
+
+
+Run all tests:
+
+
+
+&#x20;   .venv\\Scripts\\python.exe -m unittest discover -s tests -v
+
+
+
+The project currently contains six automated tests.
+
+
+
+All six tests passed during local development.
+
+
+
