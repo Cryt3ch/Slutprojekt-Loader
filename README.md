@@ -196,3 +196,65 @@ All six tests passed during local development.
 
 
 
+
+
+## SHA-256 Integrity Verification
+
+
+
+The binary file analyzer supports SHA-256 integrity verification.
+
+
+
+Use the `--verify` argument to compare a file's calculated
+
+SHA-256 checksum against an expected checksum.
+
+
+
+\### Usage
+
+
+
+&#x20;   .venv\\Scripts\\python.exe src\\file\_info.py --input examples\\hello.exe --verify EXPECTED\_SHA256
+
+
+
+Replace `EXPECTED\_SHA256` with the actual 64-character checksum.
+
+
+
+\### Verification Results
+
+
+
+\- MATCH: The calculated checksum matches the expected checksum.
+
+\- MISMATCH: The checksums differ. The program returns exit code 1.
+
+\- Invalid checksum: The program rejects an incorrectly formatted SHA-256 value.
+
+
+
+\### Automated Testing
+
+
+
+Run the complete test suite:
+
+
+
+&#x20;   .venv\\Scripts\\python.exe -m unittest discover -s tests -v
+
+
+
+The project currently contains nine automated tests.
+
+
+
+All nine tests passed during local development.
+
+
+
+
+
