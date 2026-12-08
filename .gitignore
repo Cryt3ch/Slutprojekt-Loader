@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Visual Studio
+.vs/
+*.obj
+*.exe
+*.pdb
+*.ilk
+
+# Tillfälliga filer
+*.tmp
+*.log
