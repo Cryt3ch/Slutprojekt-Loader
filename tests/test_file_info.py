@@ -14,6 +14,7 @@ SCRIPT = ROOT / "src" / "file_info.py"
 
 
 class TestFileInfo(unittest.TestCase):
+    """Test the binary file inspection utility."""
 
     def run_analyzer(self, *args):
         """Execute the analyzer and capture its output."""
@@ -62,42 +63,3 @@ class TestFileInfo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-    
-## Binary File Inspection
-
-The project includes a Python utility for inspecting binary
-files and calculating SHA-256 checksums.
-
-### Usage
-
-```cmd
-.venv\Scripts\python.exe src\file_info.py --input examples\hello.exe
-```
-
-### Example Output
-
-```text
-File: hello.exe
-Size: 140288 bytes
-SHA-256: a9fd4383f724d36c90cb1bfe27c546f2b41f4f6c6fe38aa17a0585b56756bc31
-```
-
-The utility reads the file without executing it.
-
-### Automated Tests
-
-Run all tests:
-
-```cmd
-.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-The test suite verifies:
-
-- C compilation
-- Command-line help
-- Missing source file handling
-- Missing input file handling
-- SHA-256 checksum accuracy
-
-Current result: 6 tests passing.
