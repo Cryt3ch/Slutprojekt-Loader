@@ -31,7 +31,7 @@ class TestBuild(unittest.TestCase):
             "--source", "src/finns_inte.c"
         )
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Filen finns inte", result.stderr)
+        self.assertIn("File not found", result.stderr)
 
     def test_compile(self):
         result = self.run_build(
