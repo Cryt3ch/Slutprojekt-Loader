@@ -12,7 +12,7 @@ def main():
     project = Path(__file__).resolve().parent.parent
 
     parser = argparse.ArgumentParser(
-        description="Compile a C test program using Visual Studio."
+        description="Compile a C program using Visual Studio."
     )
 
     parser.add_argument(
@@ -21,15 +21,28 @@ def main():
         help="Path to the C source file."
     )
 
+    parser.add_argument(
+        "--output",
+        default="examples/hello.exe",
+        help="Path to the compiled executable."
+    )
+
     args = parser.parse_args()
 
     source = project / args.source
-    output = project / "examples" / "hello.exe"
+    output = project / args.output
 
     if not source.is_file():
         parser.error(f"File not found: {source}")
 
+    if not output.parent.is_dir():
+        parser.error(
+            f"Output directory not found: {output.parent}"
+        )
+
     print("Starting compilation...")
+    print(f"Source: {source}")
+    print(f"Output: {output}")
 
     try:
         subprocess.run(

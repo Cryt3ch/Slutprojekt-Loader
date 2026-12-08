@@ -1,5 +1,5 @@
 
-"""Automatiserade tester för vårt C-byggverktyg."""
+"""Automated tests for the C build automation tool."""
 
 import subprocess
 import sys
@@ -45,6 +45,28 @@ class TestBuild(unittest.TestCase):
             (ROOT / "examples" / "hello.exe").is_file()
         )
 
+        
+    def test_custom_output(self):
+        """Verify that a custom executable filename works."""
+        output = ROOT / "examples" / "hello_custom_test.exe"
+
+        try:
+            result = self.run_build(
+                "--source",
+                "src/hello.c",
+                "--output",
+                "examples/hello_custom_test.exe",
+            )
+
+            self.assertEqual(
+                result.returncode,
+                0,
+                result.stdout + result.stderr,
+            )
+            self.assertTrue(output.is_file())
+
+        finally:
+            output.unlink(missing_ok=True)
 
 if __name__ == "__main__":
     unittest.main()
