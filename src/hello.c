@@ -1,7 +1,8 @@
+
 #include <stdio.h>
 
 int main(void)
 {
-    printf("Marcus slutprojekt - C x64 fungerar!\n");
+    printf("Python & C Build Automation - x64 test successful!\n");
     return 0;
 }
