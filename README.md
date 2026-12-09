@@ -4,7 +4,7 @@
 
 This educational project was developed for the **Programming for Penetration Testers** course. It combines Python automation with a C-based binary inspection demonstration. The workflow compiles C programs, calculates and checks SHA-256 digests, and reads approved test files into memory **without executing their contents**.
 
-**Status:** Working educational prototype. The latest local test run completed **16 tests successfully**. The final deliverable has not yet been confirmed against every course assessment requirement.
+**Status:** Working educational prototype. The latest local test run completed **18 tests successfully**. The final deliverable has not yet been confirmed against every course assessment requirement.
 
 ## Features
 
@@ -172,7 +172,7 @@ The suite covers MSVC compilation, configurable build output, command-line help,
 **Latest verified local result:**
 
 ```text
-Ran 16 tests
+Ran 18 tests
 
 OK
 ```
@@ -185,13 +185,16 @@ Some tests compile C programs and therefore require the MSVC environment.
 - The C inspection program **never executes arbitrary file contents or shellcode**.
 - SHA-256 establishes a match with an expected digest; it does not prove that the file is safe. Trust depends on where the expected digest came from.
 - The C inspector rejects empty files and files larger than **1 MiB**.
-- The integrated workflow verifies a file and then reopens it from the C program. A file changed between these operations may introduce a **time-of-check to time-of-use (TOCTOU)** risk.
+- The integrated workflow reads the input file into memory, verifies its SHA-256 checksum, and transfers the same verified bytes to the C inspector through binary stdin. This avoids reopening the original input file after verification and addresses the previously identified time-of-check to time-of-use (TOCTOU) issue in this workflow.
+
 - The implementation currently targets **Windows x64** and requires MSVC.
 - Generated `.exe` files are excluded from Git. Rebuild them locally with `build.py`.
 
 ## Project Status and Next Steps
 
-This repository is a working Python-and-C prototype with automated tests. Further work includes reviewing the exact final course assessment requirements, addressing the TOCTOU limitation, and preparing a GitHub repository for submission.
+
+This repository contains a working Python-and-C cybersecurity prototype with 18 passing automated tests. The project includes binary file inspection, SHA-256 integrity verification, and verified data transfer through stdin. Remaining work includes reviewing the exact course assessment requirements, expanding security tests, and preparing the GitHub repository for submission.
+
 
 ## Disclaimer
 
