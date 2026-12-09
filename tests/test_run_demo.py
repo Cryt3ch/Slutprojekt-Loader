@@ -106,6 +106,41 @@ class TestRunDemo(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("File not found", result.stderr)
 
+        
+    def test_binary_data_integrity(self):
+        """Verify that exact binary test bytes reach the C inspector."""
+        data = bytes([
+            0x00, 0xFF, 0x10, 0x41,
+            0x42, 0x0A, 0x00, 0x7F,
+        ])
+
+        expected_hash = hashlib.sha256(data).hexdigest()
+
+        with tempfile.TemporaryDirectory() as directory:
+            sample = Path(directory) / "binary_sample.bin"
+            sample.write_bytes(data)
+
+            result = self.run_workflow(sample, expected_hash)
+
+        self.assertEqual(
+            result.returncode,
+            0,
+            result.stdout + result.stderr,
+        )
+
+        self.assertIn("Verification: MATCH", result.stdout)
+
+        self.assertIn(
+            "Step 2: Inspecting binary data",
+            result.stdout,
+        )
+
+        self.assertIn("Loaded bytes: 8", result.stdout)
+
+        self.assertIn(
+            "First bytes: 00 FF 10 41 42 0A 00 7F",
+            result.stdout,
+        )
 
 if __name__ == "__main__":
     unittest.main()
