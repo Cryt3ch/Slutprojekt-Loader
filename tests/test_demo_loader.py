@@ -96,7 +96,6 @@ class TestDemoLoader(unittest.TestCase):
             result.stderr,
         )
 
-        
     def test_binary_stdin(self):
         """Verify that binary stdin preserves special byte values."""
         data = bytes([
@@ -123,34 +122,7 @@ class TestDemoLoader(unittest.TestCase):
             b"00 FF 10 41 42 0A 00 7F",
             result.stdout,
         )
+
 
 if __name__ == "__main__":
     unittest.main()
-    
-    def test_binary_stdin(self):
-        """Verify that binary stdin preserves special byte values."""
-        data = bytes([
-            0x00, 0xFF, 0x10, 0x41,
-            0x42, 0x0A, 0x00, 0x7F,
-        ])
-
-        result = subprocess.run(
-            [str(LOADER), "-"],
-            input=data,
-            capture_output=True,
-            check=False,
-        )
-
-        self.assertEqual(
-            result.returncode,
-            0,
-            result.stdout.decode(errors="replace")
-            + result.stderr.decode(errors="replace"),
-        )
-
-        self.assertIn(b"Loaded bytes: 8", result.stdout)
-
-        self.assertIn(
-            b"00 FF 10 41 42 0A 00 7F",
-            result.stdout,
-        )
