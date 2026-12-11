@@ -35,10 +35,7 @@ def main():
     if not source.is_file():
         parser.error(f"File not found: {source}")
 
-    if not output.parent.is_dir():
-        parser.error(
-            f"Output directory not found: {output.parent}"
-        )
+    output.parent.mkdir(parents=True, exist_ok=True)
 
     print("Starting compilation...")
     print(f"Source: {source}")
