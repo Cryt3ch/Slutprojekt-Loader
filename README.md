@@ -163,3 +163,21 @@ The automated Python tests verify **binary inspection and integrity checks**, in
 **Verification conclusion:** The payload's integrity and the loader's file-reading behavior were verified. A Calculator launch was observed by the developer during one attempt, but **repeatable successful execution of the latest experimental build has not been established**. The crash reports and observed output remain part of the manual laboratory evidence.
 
 **Version boundary:** The public repository's `main` branch contains an **inspection-only baseline** and a separate marker-based Calculator example. It does **not** contain the local experimental shellcode-execution changes. Any assessment of the instructor's execution requirement must use separately identified, authorized laboratory evidence and an agreed submission method; the 18 passing public tests must not be presented as validation of that requirement.
+
+## Technical Explanation of Crash Code 0xC0000005 (Access Violation)
+
+The local experimental loader was associated with two Windows Application Error / Windows Error Reporting events on **11 December 2026 at 20:10:19 and 20:11:29**, both identifying `demo_loader.exe` and exception code `0xC0000005`.
+
+**What the exception means:** `0xC0000005` is an *access violation*. It means the process attempted to read, write, or execute memory at an address or with access permissions that were not valid. It **does not identify the root cause by itself**.
+
+**Possible explanations, not confirmed diagnoses:**
+
+1. **Invalid memory access or corrupted program state.** Examples include an invalid pointer, corrupted stack/state, or unexpected control flow. The captured Windows event summaries do not establish that the stack or registers were overwritten by the payload.
+2. **Control-flow/return behavior.** Calling externally supplied machine code through a function pointer introduces assumptions about the code's execution and return behavior. An unexpected return path is one possible explanation for a crash, but the available logs do not establish that it caused these particular failures.
+3. **What the crash proves.** The error reports confirm that **`demo_loader.exe` crashed**. They do **not** prove that the shellcode ran successfully, that `calc.exe` was launched, or that execution reached a particular instruction. The developer separately reported observing Calculator during one attempt, while other attempts failed.
+
+The console message `Execution finished or interrupted. Cleaning up memory...` indicates that the `__finally` block was entered during that observation; it is **not proof** of successful payload completion or comprehensive cleanup. SEH termination handlers are also subject to process-termination limitations.
+
+**Conclusion for the course report:** File integrity and 276-byte input handling were verified; one Calculator launch was reported during an authorized VM experiment; and two subsequent access-violation crashes were documented. The latest experimental loader's **reliable execution and the precise cause of the crashes remain unverified**. Therefore the crashes should be reported as limitations, not described as expected proof that the instructor's requirement was met.
+
+**References:** [Microsoft: Access Violation C0000005](https://learn.microsoft.com/en-us/shows/inside/c0000005) · [Microsoft: Termination-Handler Syntax](https://learn.microsoft.com/en-us/windows/win32/debug/termination-handler-syntax)
