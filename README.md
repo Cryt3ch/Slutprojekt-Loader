@@ -164,6 +164,22 @@ The automated Python tests verify **binary inspection and integrity checks**, in
 
 **Version boundary:** The public repository's `main` branch contains an **inspection-only baseline** and a separate marker-based Calculator example. It does **not** contain the local experimental shellcode-execution changes. Any assessment of the instructor's execution requirement must use separately identified, authorized laboratory evidence and an agreed submission method; the 18 passing public tests must not be presented as validation of that requirement.
 
+## Manual Verification in Lab: Paint and Additional File Checks
+
+The following observations were recorded for the **separate local experimental loader** in an authorized Windows 11 x64 VMware laboratory. They are **not** results from the public inspection-only build.
+
+**Observed test results:**
+
+- **`calc.bin`:** The loader previously read 276 bytes. Its SHA-256 digest matched between Kali and the Windows VM. Calculator was reported to have opened in one earlier laboratory attempt, but subsequent behavior was inconsistent.
+- **`paint.bin`:** The payload file was 279 bytes. SHA-256 matched between Kali and the physical Windows host: `b14124f1f1da9dd58c3bfd454e3d97ff72f313840056dc13f64bd263e76be3f0`. In the Windows VM, the experimental loader reported `Loaded bytes: 279` and `First bytes: FC 48 83 E4 F0 E8 C0 00`. These messages verify the reported file-reading behavior, not the result of the attempted execution.
+- The experimental loader displayed `Attempting to execute payload...` followed by `Execution finished or interrupted. Cleaning up memory...`. The second message indicates that the SEH `__finally` block was entered; it **does not establish** successful shellcode completion, normal process exit, or full resource cleanup.
+- A download request for **`msgbox.bin`** returned **HTTP 404**. The subsequent attempt to open it reported `Error: Cannot open input file.` No `msgbox.bin` payload result was obtained.
+- Windows Event Logs separately documented two earlier `demo_loader.exe` crashes with `0xC0000005` (access violation).
+
+**Limits of the observations:** The available console logs do not establish that Paint opened or that the latest experimental build reliably launched Calculator. No evidence currently attributes missing application windows specifically to **UIPI**, UWP protections, or another Windows application-isolation mechanism. The fact that `__finally` runs must not be used as proof that the supplied machine code executed and returned successfully.
+
+**Verification conclusion:** Binary transfer and integrity were confirmed for `paint.bin` between Kali and the physical Windows host. The experimental loader read `paint.bin` in the VM and entered its cleanup handler. A repeatable, successful application launch through the latest experimental loader has **not** been established. The public baseline separately passed all **18 automated tests** on 11 December 2026.
+
 ## Technical Explanation of Crash Code 0xC0000005 (Access Violation)
 
 The local experimental loader was associated with two Windows Application Error / Windows Error Reporting events on **11 December 2026 at 20:10:19 and 20:11:29**, both identifying `demo_loader.exe` and exception code `0xC0000005`.
