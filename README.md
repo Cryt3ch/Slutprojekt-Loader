@@ -227,3 +227,50 @@ Expected final output:
 This demonstration validates binary inspection and
 integrity verification. It does not execute shellcode.
 
+
+
+## Restricted Windows Calculator Demonstration
+
+This separate C demonstration launches Windows Calculator only
+when the input file contains the exact marker `CALC-DEMO-V1`.
+
+It does not execute binary file contents or shellcode.
+
+### Create the test file
+
+Run from the repository root:
+
+```cmd
+py -3.13 -c "from pathlib import Path; p=Path('examples'); p.mkdir(exist_ok=True); (p/'calc_demo.bin').write_bytes(b'CALC-DEMO-V1')"
+```
+
+### Compile for Windows x64
+
+Use the x64 Developer Command Prompt:
+
+```cmd
+py -3.13 src\build.py --source src\calc_demo.c --output examples\calc_demo.exe
+```
+
+### Run the demonstration
+
+```cmd
+examples\calc_demo.exe examples\calc_demo.bin
+```
+
+Expected result:
+
+```text
+Demo file accepted.
+Windows Calculator started successfully.
+```
+
+### Limitations
+
+This demonstration uses CreateProcessW to launch Calculator
+after checking a fixed input marker.
+
+It does not execute an msfvenom-generated raw payload.
+That course requirement remains outstanding.
+
+
