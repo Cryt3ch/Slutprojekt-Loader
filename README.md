@@ -8,7 +8,7 @@
 
 This educational project was developed for the *Programming for Penetration Testers* course. It uses Python to automate Microsoft Visual C++ builds and SHA-256 integrity checks, together with a C program that reads and inspects binary input without running it.
 
-The published baseline has previously completed **18 automated tests successfully**. That is a historical result, not a claim that the latest untested local changes passed the same tests.
+**Verified 11 December 2026 (public inspection-only baseline):** the one-command demonstration passed, Windows x64 architecture was confirmed, and **all 18 automated tests passed** in 11.309 seconds (`OK`). These results do **not** validate the separate local execution experiment.
 
 ## Features
 
@@ -113,14 +113,15 @@ For the **published non-executing version only**:
 py -3.13 -m unittest discover -s tests -v
 ```
 
-The previously recorded result was:
+Verified test result from 11 December 2026, using the public inspection-only version:
 
 ```text
-Ran 18 tests
+Ran 18 tests in 11.309s
+
 OK
 ```
 
-Tests must be reviewed and isolated before use with any materially modified implementation; the historical result cannot be transferred to a different source version.
+Tests must be reviewed and isolated before use with any materially modified implementation; these results cannot be transferred to the separate local experimental source version.
 
 ## Separate Windows Calculator example
 
@@ -142,7 +143,7 @@ The owner has also kept separate **local, experimental** changes after the publi
 
 ## Current status
 
-**Published repository:** inspection, build automation, integrity checks, and a separate marker-based Calculator demonstration are implemented. The original automated suite previously passed 18 tests.
+**Published repository:** inspection, build automation, integrity checks, and a separate marker-based Calculator demonstration are implemented. The inspection-only demonstration and all 18 automated tests were verified successfully on 11 December 2026.
 
 **Local research:** additional experiments have been developed locally, but the latest version's complete build and execution behavior have not been independently reverified. These experiments should remain separately documented, and must not be conflated with the published, inspection-only project.
 
