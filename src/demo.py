@@ -38,6 +38,32 @@ def main():
         print("Build failed.")
         return build.returncode
 
+        
+    # Verify that the compiled program targets Windows x64.
+    arch_check = subprocess.run(
+        [
+            "dumpbin",
+            "/headers",
+            str(EXAMPLES / "demo_loader.exe"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    if (
+        arch_check.returncode != 0
+        or "8664 machine (x64)" not in arch_check.stdout
+    ):
+        print(
+            "ERROR: Expected an x64 executable. "
+            "Use the x64 Developer Command Prompt."
+        )
+        return 1
+
+    print("Architecture verified: Windows x64", flush=True)
+
+
     print("\n[2/3] Preparing binary test data...", flush=True)
 
     data = bytes([
