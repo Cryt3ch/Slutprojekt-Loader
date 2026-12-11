@@ -199,3 +199,31 @@ This repository contains a working Python-and-C cybersecurity prototype with 18 
 ## Disclaimer
 
 Use this project only in authorized development and cybersecurity laboratory environments. It is designed for safe file inspection and verification, not payload execution or security-control evasion.
+
+
+## One-Command Demonstration
+
+Run this command from the project directory in the
+x64 Developer Command Prompt for Visual Studio:
+
+```cmd
+.venv\Scripts\python.exe src\demo.py
+```
+
+The demonstration automatically:
+
+1. Compiles the C binary inspector.
+2. Creates a harmless binary test sample.
+3. Calculates its SHA-256 checksum.
+4. Verifies the checksum and passes the verified bytes
+   to the C inspector.
+
+Expected final output:
+
+```text
+=== DEMONSTRATION PASSED ===
+```
+
+This demonstration validates binary inspection and
+integrity verification. It does not execute shellcode.
+

@@ -13,3 +13,6 @@ __pycache__/
 # Tillfälliga filer
 *.tmp
 *.log
+
+# Generated build outputs and demo files
+/examples/
