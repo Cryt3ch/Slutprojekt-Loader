@@ -148,3 +148,18 @@ The owner has also kept separate **local, experimental** changes after the publi
 **Local research:** additional experiments have been developed locally, but the latest version's complete build and execution behavior have not been independently reverified. These experiments should remain separately documented, and must not be conflated with the published, inspection-only project.
 
 **Submission note:** The public inspection-only baseline and marker-based Calculator example do **not** by themselves satisfy a requirement specifically asking for execution of a raw `msfvenom` payload. Assessment against that requirement requires separate, authorized evidence and a clear agreement about the permitted submission method.
+
+## Course Requirement: Payload Execution (Manual Verification Status)
+
+The automated Python tests verify **binary inspection and integrity checks**, including file size, SHA-256, stdin handling, and error cases. They **do not** test execution of raw shellcode. The instructor separately requested an authorized Windows x64 laboratory demonstration using a raw `msfvenom`-generated payload that launches `calc.exe`.
+
+**Recorded laboratory observations (11 December 2026):**
+
+1. The raw `calc.bin` payload was generated in Kali using `msfvenom -p windows/x64/exec CMD=calc.exe -f raw -o calc.bin`. Its recorded size was **276 bytes** and SHA-256 was `68f32dc0a7fc06a2b8f3af7784bd410f6d10ac8346ca8a50df7d2515b0fd89d8`.
+2. The same SHA-256 digest was independently observed for `C:\Lab\calc.bin` in the isolated Windows 11 x64 VM. The experimental loader's output showed **276 bytes loaded**, with the first eight bytes `FC 48 83 E4 F0 E8 C0 00`.
+3. A separate **local experimental** version of `demo_loader.c` included an execution attempt and an SEH `__try` / `__finally` block. Its terminal output included `Attempting to execute payload...` and `Execution finished or interrupted. Cleaning up memory...`. The latter message confirms that the cleanup block was reached in that observation; it does not, by itself, prove that all resource cleanup succeeded or that the payload completed successfully.
+4. The developer reported that **Windows Calculator opened during one laboratory attempt**. Subsequent attempts did **not** consistently reproduce that outcome. Windows Application and Error Reporting logs recorded two `demo_loader.exe` crashes at **20:10:19** and **20:11:29** on 11 December 2026, both with `0xC0000005` (access violation).
+
+**Verification conclusion:** The payload's integrity and the loader's file-reading behavior were verified. A Calculator launch was observed by the developer during one attempt, but **repeatable successful execution of the latest experimental build has not been established**. The crash reports and observed output remain part of the manual laboratory evidence.
+
+**Version boundary:** The public repository's `main` branch contains an **inspection-only baseline** and a separate marker-based Calculator example. It does **not** contain the local experimental shellcode-execution changes. Any assessment of the instructor's execution requirement must use separately identified, authorized laboratory evidence and an agreed submission method; the 18 passing public tests must not be presented as validation of that requirement.
