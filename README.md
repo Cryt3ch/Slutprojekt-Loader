@@ -2,7 +2,7 @@
 
 **Python & C Build Automation, Binary Inspection and Integrity Verification**
 
-> **Scope:** This README describes the **published, inspection-only baseline** of the repository. It does not describe or validate separate local execution experiments. Do not use the demonstration or automated tests with a modified `demo_loader.c` that executes input bytes.
+> **Scope:** This README describes the **published, inspection-only baseline** of the repository. The [verification record](#verification-record) distinguishes automated results from observations made with a separate local build. Do not use the demonstration or automated tests with a modified `demo_loader.c` that executes input bytes.
 
 ## Overview
 
@@ -141,15 +141,20 @@ The owner has also kept separate **local, experimental** changes after the publi
 - All demonstrations must be run only on authorized systems and with understood test inputs.
 - The public project's baseline does not provide generic shellcode execution or security-control evasion.
 
-## Current status
+## Verification record
 
-**Published repository:** inspection, build automation, integrity checks, and a separate marker-based Calculator demonstration are implemented. The inspection-only demonstration and all 18 automated tests were verified successfully on 11 December 2026.
+| Date | Version | Result |
+| --- | --- | --- |
+| 15 December 2026 | Local experimental build, Windows 11 x64 VM | The developer observed Calculator open on the desktop during a manual test. |
+| 11 December 2026 | Published file inspector | The demonstration completed and all 18 automated tests passed. |
 
-**Local research:** additional experiments have been developed locally, but the latest version's complete build and execution behavior have not been independently reverified. These experiments should remain separately documented, and must not be conflated with the published, inspection-only project.
+### Manual observation on 15 December
 
-**Submission note:** The public inspection-only baseline and marker-based Calculator example do **not** by themselves satisfy a requirement specifically asking for execution of a raw `msfvenom` payload. Assessment against that requirement requires separate, authorized evidence and a clear agreement about the permitted submission method.
+The developer reported that the local build read a 276-byte test file and that Calculator appeared on the VM desktop during that run. The published `calc_demo.c` example starts Calculator separately using a fixed marker. The automated test results apply only to the published inspection workflow.
 
-## Course Requirement: Payload Execution (Manual Verification Status)
+The observed launch does not establish repeatability or explain the earlier crashes. The earlier observations below are retained for comparison. The course instructor determines whether the available evidence meets the assessment criteria.
+
+## Earlier laboratory observations
 
 The automated Python tests verify **binary inspection and integrity checks**, including file size, SHA-256, stdin handling, and error cases. They **do not** test execution of raw shellcode. The instructor separately requested an authorized Windows x64 laboratory demonstration using a raw `msfvenom`-generated payload that launches `calc.exe`.
 
@@ -194,6 +199,6 @@ The local experimental loader was associated with two Windows Application Error 
 
 The console message `Execution finished or interrupted. Cleaning up memory...` indicates that the `__finally` block was entered during that observation; it is **not proof** of successful payload completion or comprehensive cleanup. SEH termination handlers are also subject to process-termination limitations.
 
-**Conclusion for the course report:** File integrity and 276-byte input handling were verified; one Calculator launch was reported during an authorized VM experiment; and two subsequent access-violation crashes were documented. The latest experimental loader's **reliable execution and the precise cause of the crashes remain unverified**. Therefore the crashes should be reported as limitations, not described as expected proof that the instructor's requirement was met.
+**Summary of the earlier tests:** File integrity and 276-byte input handling were verified; one Calculator launch was reported during an authorized VM experiment; and two subsequent access-violation crashes were documented. The latest experimental loader's **reliable execution and the precise cause of the crashes remain unverified**. Therefore the crashes should be reported as limitations, not described as expected proof that the instructor's requirement was met.
 
 **References:** [Microsoft: Access Violation C0000005](https://learn.microsoft.com/en-us/shows/inside/c0000005) · [Microsoft: Termination-Handler Syntax](https://learn.microsoft.com/en-us/windows/win32/debug/termination-handler-syntax)
