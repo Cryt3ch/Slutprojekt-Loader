@@ -10,6 +10,8 @@ This educational project was developed for the *Programming for Penetration Test
 
 **Verified 11 December 2026 (public inspection-only baseline):** the one-command demonstration passed, Windows x64 architecture was confirmed, and **all 18 automated tests passed** in 11.309 seconds (`OK`). These results do **not** validate the separate local execution experiment.
 
+**For reviewers:** Start with the [Windows quick start](#windows-quick-start). The inspection demo prints a result in the terminal. To open Calculator, follow the [separate Windows Calculator example](#separate-windows-calculator-example).
+
 ## Features
 
 - Build configurable C source files using Python and MSVC.
@@ -26,7 +28,7 @@ This educational project was developed for the *Programming for Penetration Test
 - Python 3.13
 - Visual Studio with the **Desktop development with C++** workload (MSVC)
 - An **x64 Developer Command Prompt**
-- Git, if cloning the repository
+- Git for Windows and the Python launcher (`py`) for the commands below
 
 The Python implementation uses the standard library only.
 
@@ -47,45 +49,55 @@ Slutprojekt-Loader/
 └── README.md
 ```
 
-## Quick start — published inspection-only baseline
+## Windows quick start
 
-Open an **x64 Developer Command Prompt** on the development computer. These instructions must be used only with the non-executing version of `src/demo_loader.c` from the published baseline; a local experiment that executes raw input is **not compatible** with this demonstration or its test data.
+Use **x64 Native Tools Command Prompt for VS** (cmd.exe) on Windows 11. Run the blocks in order in the same window. No third-party Python packages are needed.
+
+### 1. Check the tools
 
 ```cmd
-cd /d C:\Cybersecurity\Slutprojekt-Loader
+git --version
+py -3.13 --version
+where dumpbin
 cl
 ```
 
-The compiler should report `for x64`. If it reports x86, open the correct x64 prompt before proceeding.
+Check for Python 3.13, a path to `dumpbin.exe` and an MSVC banner ending in **for x64**. If a tool is missing, check the [requirements](#requirements) before continuing. If the banner says x86, reopen the x64 prompt.
 
-To compile and run the harmless example:
-
-```cmd
-py -3.13 src\build.py --source src\hello.c --output examples\hello.exe
-examples\hello.exe
-```
-
-To inspect its size and SHA-256 digest:
+### 2. Get a fresh copy
 
 ```cmd
-py -3.13 src\file_info.py --input examples\hello.exe
+cd /d "%USERPROFILE%"
+git clone --branch main --single-branch https://github.com/Cryt3ch/Slutprojekt-Loader.git Slutprojekt-Review
+cd /d "%USERPROFILE%\Slutprojekt-Review"
+git log -1 --oneline
 ```
 
-To run the **inspection-only** end-to-end demonstration:
+If cloning fails, stop. If the destination already exists, choose a new folder name in both commands. Use only the published file inspector for this demonstration and the tests.
+
+### 3. Run the inspection demo
 
 ```cmd
 py -3.13 src\demo.py
 ```
 
-The expected success marker is:
+The script creates the output directory, builds the inspector, checks its architecture and verifies an eight-byte sample. Look for this final line:
 
 ```text
 === DEMONSTRATION PASSED ===
 ```
 
-`demo.py` builds the C inspector, creates eight harmless test bytes, verifies their SHA-256 digest and passes those bytes to the inspector. It is intentionally **not suitable for an executing loader**.
+This step runs entirely in the terminal. Continue to [automated tests](#automated-tests) or the [Calculator example](#separate-windows-calculator-example). The individual commands below are optional.
 
 ## Individual inspection commands
+
+To create the example file used below and display its size and SHA-256 digest:
+
+```cmd
+py -3.13 src\build.py --source src\hello.c --output examples\hello.exe
+py -3.13 src\file_info.py --input examples\hello.exe
+```
+
 
 For the published inspection-only source:
 
@@ -126,6 +138,23 @@ Tests must be reviewed and isolated before use with any materially modified impl
 ## Separate Windows Calculator example
 
 The repository also includes `src/calc_demo.c`. It accepts a file containing the fixed marker `CALC-DEMO-V1`, then starts Calculator through `CreateProcessW`. This is a safe functional example of ordinary process creation and **is not equivalent to executing an `msfvenom` raw payload**.
+
+From the fresh repository root in the same x64 prompt, run these commands one at a time. Stop if a command fails. Windows Calculator must be installed.
+
+```cmd
+py -3.13 src\build.py --source src\calc_demo.c --output examples\calc_demo.exe
+py -3.13 -c "from pathlib import Path; Path('examples/calc_demo.bin').write_bytes(b'CALC-DEMO-V1')"
+examples\calc_demo.exe examples\calc_demo.bin
+```
+
+Check that Calculator appears on the desktop. Expected console output:
+
+```text
+Demo file accepted.
+Windows Calculator started successfully.
+```
+
+If you see `Unsupported demo file`, recreate the marker with the Python command above. It must contain exactly 12 bytes with no trailing newline. No external sample is needed.
 
 ## Test environment and version boundaries
 
