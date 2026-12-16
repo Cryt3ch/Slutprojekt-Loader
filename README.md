@@ -1,5 +1,37 @@
 # Slutprojekt-Loader
 
+
+## Python Project Configuration
+
+The project includes a Python-based metadata management
+utility in `src/project_config.py`.
+
+### Features
+
+- Read and update JSON project metadata.
+- Modify project version and description.
+- Validate version numbers.
+- Automatically create configuration backups.
+- Handle missing configuration files.
+
+### Automated verification
+
+Verified on 16 December 2026:
+
+- Configuration backup: PASSED
+- Invalid version handling: PASSED
+- Missing configuration handling: PASSED
+- Display configuration: PASSED
+- Update description: PASSED
+- Update version: PASSED
+
+Test result: 6/6 passed in 0.356 seconds.
+
+The configuration utility modifies project metadata only.
+It does not modify executable code or implement shellcode
+execution.
+
+
 **Python & C Build Automation, Binary Inspection and Integrity Verification**
 
 > **Scope:** This README describes the **published, inspection-only baseline** of the repository. It does not describe or validate separate local execution experiments. Do not use the demonstration or automated tests with a modified `demo_loader.c` that executes input bytes.

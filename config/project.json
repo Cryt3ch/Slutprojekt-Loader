@@ -1,0 +1,8 @@
+{
+    "project_name": "Slutprojekt-Loader",
+    "version": "1.1.1",
+    "language": "Python and C",
+    "description": "Educational binary inspection project",
+    "author": "Johannes Sabani",
+    "documentation_language": "en"
+}

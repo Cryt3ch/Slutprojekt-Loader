@@ -16,3 +16,5 @@ __pycache__/
 
 # Generated build outputs and demo files
 /examples/
+
+config/*.bak
