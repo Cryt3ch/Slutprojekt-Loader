@@ -1,9 +1,9 @@
-
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <string.h>  // strcmp och memcpy
 #include <fcntl.h>
 #include <io.h>
+#include <windows.h> // VirtualAlloc, VirtualFree och GetLastError
 
 #define MAX_FILE_SIZE (1024U * 1024U)
 
@@ -31,7 +31,6 @@ int main(int argc, char* argv[])
             fprintf(stderr, "Error: Cannot configure binary input.\n");
             return 1;
         }
-
         file = stdin;
     }
     else
@@ -48,10 +47,8 @@ int main(int argc, char* argv[])
     if (buffer == NULL)
     {
         fprintf(stderr, "Error: Memory allocation failed.\n");
-
         if (!use_stdin)
             fclose(file);
-
         return 1;
     }
 
@@ -81,15 +78,36 @@ int main(int argc, char* argv[])
     preview_size = bytes_read < 8 ? bytes_read : 8;
 
     printf("First bytes: ");
-
     for (size_t i = 0; i < preview_size; i++)
     {
         printf("%02X ", (unsigned int)buffer[i]);
     }
-
     printf("\n");
     printf("Status: File loaded into memory successfully.\n");
 
+    // --- START PÅ EXEKVERING ---
+    printf("Executing payload...\n");
+
+    void* exec_mem = VirtualAlloc(
+        NULL,
+        bytes_read,
+        MEM_COMMIT | MEM_RESERVE,
+        PAGE_EXECUTE_READWRITE
+    );
+
+    if (exec_mem == NULL) {
+        fprintf(stderr, "Error: VirtualAlloc failed (%lu).\n", GetLastError());
+        free(buffer);
+        return 1;
+    }
+
+    memcpy(exec_mem, buffer, bytes_read);
+
+    // Anropa shellcoden
+    ((void(*)())exec_mem)();
+
+    // Städa upp (nås oftast inte om payloaden inte returnerar)
+    VirtualFree(exec_mem, 0, MEM_RELEASE);
     free(buffer);
     return 0;
 }

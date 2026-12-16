@@ -4,5 +4,6 @@
     "language": "Python and C",
     "description": "Educational binary inspection project",
     "author": "Johannes Sabani",
-    "documentation_language": "en"
+    "documentation_language": "en",
+    "payload": "calc.bin"
 }

@@ -1,4 +1,3 @@
-
 """Manage metadata for the educational binary inspection project."""
 
 import argparse
@@ -19,6 +18,7 @@ def main():
     parser.add_argument("--show", action="store_true")
     parser.add_argument("--version")
     parser.add_argument("--description")
+    parser.add_argument("--payload", help="Set payload filename (e.g. calc.bin).")
 
     args = parser.parse_args()
 
@@ -31,7 +31,11 @@ def main():
         if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
             parser.error("Version must use the format X.Y.Z.")
 
-    if args.version is not None or args.description is not None:
+    if (
+        args.version is not None
+        or args.description is not None
+        or args.payload is not None
+    ):
         backup = CONFIG.with_suffix(".json.bak")
 
         try:
@@ -42,6 +46,9 @@ def main():
 
             if args.description is not None:
                 config["description"] = args.description
+
+            if args.payload is not None:
+                config["payload"] = args.payload
 
             CONFIG.write_text(
                 json.dumps(config, indent=4) + "\n",
