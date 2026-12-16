@@ -231,3 +231,13 @@ The console message `Execution finished or interrupted. Cleaning up memory...` i
 **Summary of the earlier tests:** File integrity and 276-byte input handling were verified; one Calculator launch was reported during an authorized VM experiment; and two subsequent access-violation crashes were documented. The latest experimental loader's **reliable execution and the precise cause of the crashes remain unverified**. Therefore the crashes should be reported as limitations, not described as expected proof that the instructor's requirement was met.
 
 **References:** [Microsoft: Access Violation C0000005](https://learn.microsoft.com/en-us/shows/inside/c0000005) · [Microsoft: Termination-Handler Syntax](https://learn.microsoft.com/en-us/windows/win32/debug/termination-handler-syntax)
+
+## Development status — 16 December 2026
+
+The published inspection-only baseline remains separate from the author's local experimental work.
+
+The local metadata-management milestone (commit `b9d530d`, branch `python-project-config`) added JSON configuration, version and description updates, validation and configuration backups. Six automated configuration tests passed in 0.356 seconds on 16 December. This milestone is not represented as merged into the public baseline.
+
+The original inspection-only baseline passed 18 automated tests on 11 December. The 24 distinct passing tests were obtained in separate sessions and apply only to their respective tested versions.
+
+The author reports completing the remaining laboratory execution requirement on 16 December. The latest experimental implementation and its results have not been independently verified. Earlier unsuccessful observations remain historical evidence; their precise cause has not been established. Final assessment is subject to instructor verification.
